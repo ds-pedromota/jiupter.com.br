@@ -1,0 +1,153 @@
+---
+const pillars = [
+  {
+    icon: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
+      <path d="M16 4L28 10V22L16 28L4 22V10L16 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="16" cy="16" r="4" fill="currentColor" opacity="0.4"/>
+      <path d="M16 4v5M28 10l-4 3M28 22l-4-3M16 28v-5M4 22l4-3M4 10l4 3" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    </svg>`,
+    number: '01',
+    title: 'Data-Driven',
+    description: 'Toda decisão é respaldada por dados. Zero achismo, zero intuição sem evidência. Se não é mensurável, não é estratégia.',
+    color: 'cyan',
+  },
+  {
+    icon: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
+      <rect x="4" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="18" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="4" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="18" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.5"/>
+      <circle cx="23" cy="9" r="2" fill="currentColor" opacity="0.5"/>
+    </svg>`,
+    number: '02',
+    title: 'Full-Stack Growth',
+    description: 'Google Ads, Meta Ads, WhatsApp, Landing Pages, SEO, CRO, Analytics. Um parceiro para toda a jornada de crescimento.',
+    color: 'gold',
+  },
+  {
+    icon: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
+      <path d="M16 28C22.627 28 28 22.627 28 16S22.627 4 16 4 4 9.373 4 16s5.373 12 12 12z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M16 12v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M10 6l2 2M22 6l-2 2M6 10l2 2M26 10l-2 2" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+    </svg>`,
+    number: '03',
+    title: 'Hands-On',
+    description: 'Não somos uma agência que entrega relatórios. Somos parceiros ativos no seu crescimento, dentro do operacional.',
+    color: 'cyan',
+  },
+  {
+    icon: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8">
+      <path d="M6 24l6-6 4 4 10-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="8" r="4" fill="currentColor" opacity="0.3"/>
+      <path d="M26 6v4M24 8h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+    number: '04',
+    title: 'Results-Focused',
+    description: 'Você paga por resultados, não por horas. Nossa remuneração está alinhada com o seu crescimento. Simples assim.',
+    color: 'gold',
+  },
+];
+
+const comparisons = [
+  { label: 'Decisões', traditional: 'Por feeling', jiupter: 'Por dados' },
+  { label: 'Relatórios', traditional: 'Mensais, defasados', jiupter: 'Dashboard live' },
+  { label: 'Estratégia', traditional: 'Genérica', jiupter: 'Customizada e testada' },
+  { label: 'Foco', traditional: 'Processo', jiupter: 'Resultado mensurável' },
+  { label: 'Comunicação', traditional: 'Reuniões longas', jiupter: 'Updates assíncronos' },
+];
+---
+
+<section id="about" class="relative py-32 bg-jiupter-void overflow-hidden">
+  <div class="absolute inset-0 bg-grid-pattern opacity-15" aria-hidden="true"></div>
+
+  <!-- Top glow -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-jiupter-cyan/40 to-transparent" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Section header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-4">
+        ↳ Por que Jiupter
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+        Growth sem
+        <span class="text-gradient-gold">guesswork</span>
+      </h2>
+      <p class="max-w-xl mx-auto text-jiupter-muted text-lg">
+        Quatro pilares que separam quem cresce de quem só gasta com marketing.
+      </p>
+    </div>
+
+    <!-- 4 pillars grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-24 stagger-children">
+      {pillars.map((pillar, i) => (
+        <div class={`relative group cursor-default p-7 rounded-2xl border transition-all duration-400 bg-gradient-to-b from-jiupter-deep/30 to-jiupter-void overflow-hidden
+          ${pillar.color === 'cyan'
+            ? 'border-jiupter-cyan/10 hover:border-jiupter-cyan/30 hover:shadow-cyan-glow'
+            : 'border-jiupter-gold/10 hover:border-jiupter-gold/30 hover:shadow-gold-glow'}
+          hover:-translate-y-2`}
+        >
+          <!-- Number -->
+          <div class="absolute top-5 right-5 font-display font-black text-5xl text-white/[0.04] select-none leading-none">
+            {pillar.number}
+          </div>
+
+          <!-- Icon -->
+          <div class={`mb-5 transition-transform duration-300 group-hover:scale-110 ${pillar.color === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`}
+            set:html={pillar.icon}
+          />
+
+          <h3 class="font-display font-bold text-xl text-white mb-3">
+            {pillar.title}
+          </h3>
+          <p class="text-jiupter-muted text-sm leading-relaxed">
+            {pillar.description}
+          </p>
+
+          <!-- Bottom accent line -->
+          <div class={`absolute bottom-0 left-0 right-0 h-px scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left
+            ${pillar.color === 'cyan' ? 'bg-gradient-to-r from-jiupter-cyan to-transparent' : 'bg-gradient-to-r from-jiupter-gold to-transparent'}`}
+          ></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Comparison table -->
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="text-center mb-10">
+        <h3 class="font-display font-bold text-2xl text-white">
+          Jiupter vs. Agência tradicional
+        </h3>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-white/5">
+        <!-- Table header -->
+        <div class="grid grid-cols-3 bg-jiupter-deep/60 px-6 py-4">
+          <div class="text-jiupter-muted text-xs font-mono uppercase tracking-wider"></div>
+          <div class="text-center text-jiupter-muted text-xs font-mono uppercase tracking-wider">Tradicional</div>
+          <div class="text-center text-jiupter-cyan text-xs font-mono uppercase tracking-wider">Jiupter</div>
+        </div>
+
+        <!-- Rows -->
+        {comparisons.map((row, i) => (
+          <div class={`grid grid-cols-3 px-6 py-4 items-center transition-colors duration-200 hover:bg-jiupter-deep/20 ${i < comparisons.length - 1 ? 'border-b border-white/5' : ''}`}>
+            <div class="text-white text-sm font-medium">{row.label}</div>
+            <div class="text-center text-jiupter-muted/60 text-sm flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-red-400/50 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+              {row.traditional}
+            </div>
+            <div class="text-center text-jiupter-cyan text-sm font-medium flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-jiupter-cyan flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              {row.jiupter}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

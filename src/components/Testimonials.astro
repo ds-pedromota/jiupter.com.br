@@ -1,0 +1,188 @@
+---
+const testimonials = [
+  {
+    name: 'Carlos Mendes',
+    role: 'CEO',
+    company: 'Senaf',
+    avatar: 'CM',
+    color: '#1B2A4E',
+    quote: 'Em 4 meses, o Jiupter triplicou nossas inscrições para o maior evento de saúde do Brasil. Eles não entregaram slides — entregaram crescimento real, com dados para provar.',
+    metrics: '3.5× ROI',
+    channel: 'Google Ads + CRO',
+  },
+  {
+    name: 'Ana Ribeiro',
+    role: 'Diretora de Marketing',
+    company: 'TechLoja',
+    avatar: 'AR',
+    color: '#0B3D2E',
+    quote: 'Nossa agência anterior entregava relatórios bonitos. O Jiupter entregou R$240k em receita adicional. A diferença está em quem pensa em resultados, não em horas.',
+    metrics: '4.8× ROI',
+    channel: 'Meta Ads',
+  },
+  {
+    name: 'Dr. Paulo Faria',
+    role: 'Fundador',
+    company: 'ClinicaVida',
+    avatar: 'PF',
+    color: '#2A1B3D',
+    quote: 'Não entendia de marketing digital. Hoje, sei exatamente qual canal traz mais pacientes e quanto cada real investido retorna. O Jiupter me deu controle do negócio.',
+    metrics: '5.2× ROI',
+    channel: 'Google Ads + WhatsApp',
+  },
+  {
+    name: 'Mariana Costa',
+    role: 'Head de Crescimento',
+    company: 'Fintech X',
+    avatar: 'MC',
+    color: '#1A2A1B',
+    quote: 'O nível de detalhe na análise de dados deles é diferente. Em 30 dias, identificaram um gargalo que estava nos custando 40% das conversões. Retorno imediato.',
+    metrics: '2.8× ROI',
+    channel: 'Funil completo',
+  },
+  {
+    name: 'Roberto Lima',
+    role: 'CMO',
+    company: 'EduPlus',
+    avatar: 'RL',
+    color: '#2A1E0B',
+    quote: 'Estávamos gastando R$50k/mês em ads sem saber o que funcionava. Com o Jiupter, cortamos 30% do spend e aumentamos conversões em 65%. Dados mudam tudo.',
+    metrics: '3.1× ROI',
+    channel: 'Meta + Google',
+  },
+];
+---
+
+<section class="relative py-32 bg-jiupter-void overflow-hidden">
+  <div class="absolute inset-0 bg-grid-pattern opacity-10" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-4">
+        ↳ O que dizem os clientes
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl text-white mb-6 leading-tight">
+        Crescimento que
+        <span class="text-gradient-cyan">você pode citar</span>
+      </h2>
+    </div>
+
+    <!-- Testimonials scroll wrapper -->
+    <div class="relative overflow-hidden" id="testimonials-wrapper">
+      <!-- Fade edges -->
+      <div class="absolute left-0 top-0 bottom-0 w-16 lg:w-32 bg-gradient-to-r from-jiupter-void to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-16 lg:w-32 bg-gradient-to-l from-jiupter-void to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Track -->
+      <div class="testimonials-track flex gap-5 w-max" id="testimonials-track">
+        {[...testimonials, ...testimonials].map((t, i) => (
+          <div class="w-[320px] md:w-[380px] flex-shrink-0 p-7 rounded-2xl border border-white/5 bg-gradient-to-br from-jiupter-deep/40 to-jiupter-void group hover:border-jiupter-cyan/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-card-hover">
+            <!-- Stars -->
+            <div class="flex items-center gap-1 mb-4">
+              {[1,2,3,4,5].map(() => (
+                <svg class="w-4 h-4 text-jiupter-gold fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              ))}
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="text-jiupter-muted text-sm leading-relaxed mb-6 group-hover:text-white/80 transition-colors duration-300">
+              "{t.quote}"
+            </blockquote>
+
+            <!-- Metric badge -->
+            <div class="flex items-center gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-jiupter-gold/15 border border-jiupter-gold/30 text-jiupter-gold text-xs font-mono font-bold">
+                {t.metrics}
+              </span>
+              <span class="text-jiupter-muted/60 text-xs">{t.channel}</span>
+            </div>
+
+            <!-- Author -->
+            <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-jiupter-gold border border-jiupter-gold/30" style={`background: ${t.color}`}>
+                {t.avatar}
+              </div>
+              <div>
+                <div class="text-white text-sm font-semibold">{t.name}</div>
+                <div class="text-jiupter-muted text-xs">{t.role} · {t.company}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Navigation dots -->
+    <div class="flex items-center justify-center gap-3 mt-8">
+      {testimonials.map((_, i) => (
+        <button
+          class={`testimonial-dot w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-jiupter-cyan w-6' : 'bg-jiupter-muted/30'}`}
+          data-index={i}
+          aria-label={`Ir para depoimento ${i + 1}`}
+        ></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-track {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .testimonials-track.auto-scroll {
+      animation: scrollTestimonials 30s linear infinite;
+    }
+  }
+
+  @keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<script>
+  const track = document.getElementById('testimonials-track') as HTMLElement;
+  const dots = document.querySelectorAll('.testimonial-dot');
+  const cardWidth = window.innerWidth >= 768 ? 380 + 20 : 320 + 20;
+  let currentIndex = 0;
+  let autoScrollInterval: ReturnType<typeof setInterval>;
+
+  function goTo(index: number) {
+    currentIndex = index;
+    if (track) {
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+    dots.forEach((dot, i) => {
+      const el = dot as HTMLElement;
+      if (i === index) {
+        el.style.width = '24px';
+        el.style.background = '#00F5FF';
+      } else {
+        el.style.width = '8px';
+        el.style.background = 'rgba(136, 146, 164, 0.3)';
+      }
+    });
+  }
+
+  function startAutoScroll() {
+    autoScrollInterval = setInterval(() => {
+      const next = (currentIndex + 1) % 5;
+      goTo(next);
+    }, 4000);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      clearInterval(autoScrollInterval);
+      goTo(i);
+      startAutoScroll();
+    });
+  });
+
+  startAutoScroll();
+</script>

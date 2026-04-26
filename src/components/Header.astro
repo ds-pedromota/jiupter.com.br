@@ -1,0 +1,133 @@
+---
+const navItems = [
+  { label: 'Método', href: '#how-it-works' },
+  { label: 'Resultados', href: '#results' },
+  { label: 'Processo', href: '#process' },
+  { label: 'Sobre', href: '#about' },
+];
+---
+
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <nav class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="Jiupter">
+        <div class="relative w-10 h-10">
+          <img src="/favicon-64.png" alt="Jiupter" class="w-full h-full object-contain" />
+        </div>
+        <span class="font-display font-bold text-xl text-white group-hover:text-jiupter-gold transition-colors duration-300">
+          jiupter
+        </span>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="relative font-body text-sm text-jiupter-muted hover:text-white transition-colors duration-300 py-1 nav-link"
+          >
+            {item.label}
+            <span class="absolute bottom-0 left-0 w-0 h-px bg-jiupter-cyan transition-all duration-300 nav-underline"></span>
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <a
+          href="#contact"
+          class="ripple text-sm px-6 py-3 font-display font-bold rounded-lg transition-all duration-300 hover:-translate-y-0.5"
+          style="background: #D4AF37; color: #0B0C10; box-shadow: 0 0 20px rgba(212,175,55,0.3);"
+          data-track="header_cta_click"
+        >
+          Auditoria gratuita
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col gap-1.5 p-2 group"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        <span class="w-6 h-0.5 bg-white transition-all duration-300 group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
+        <span class="w-6 h-0.5 bg-white transition-all duration-300 group-[.open]:opacity-0"></span>
+        <span class="w-6 h-0.5 bg-white transition-all duration-300 group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden absolute top-full left-0 right-0 bg-jiupter-deep/95 backdrop-blur-xl border-b border-jiupter-cyan/10 overflow-hidden transition-all duration-500 max-h-0"
+  >
+    <div class="px-6 py-6 flex flex-col gap-4">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-body text-jiupter-muted hover:text-white transition-colors duration-300 py-2 border-b border-white/5"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="#contact"
+        class="ripple text-sm mt-2 text-center font-display font-bold rounded-lg py-3 px-6 block transition-all duration-300"
+        style="background: #D4AF37; color: #0B0C10; box-shadow: 0 0 20px rgba(212,175,55,0.3);"
+        data-track="mobile_header_cta_click"
+      >
+        Auditoria gratuita
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  #site-header.scrolled {
+    background: rgba(11, 12, 16, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 245, 255, 0.08);
+  }
+
+  .nav-link:hover .nav-underline {
+    width: 100%;
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  // Header scroll behavior
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle
+  mobileBtn?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.style.maxHeight && mobileMenu.style.maxHeight !== '0px';
+    if (mobileMenu) {
+      mobileMenu.style.maxHeight = isOpen ? '0px' : '400px';
+    }
+    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    mobileBtn.classList.toggle('open');
+  });
+
+  // Close mobile menu on nav click
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (mobileMenu) mobileMenu.style.maxHeight = '0px';
+      mobileBtn?.classList.remove('open');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

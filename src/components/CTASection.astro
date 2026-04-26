@@ -1,0 +1,302 @@
+---
+const challenges = [
+  'Não sei onde estou perdendo conversões',
+  'Meu ROI em ads está baixo',
+  'Não tenho tracking confiável',
+  'Preciso escalar sem aumentar custo',
+  'Minha agência não entrega resultado',
+  'Outro desafio',
+];
+---
+
+<section id="contact" class="relative py-32 overflow-hidden bg-jiupter-void">
+  <!-- Jupiter full-bleed background -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <img
+      src="/giupter-formas.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover"
+      style="opacity: 0.35;"
+      loading="lazy"
+    />
+    <!-- Dark top/bottom fade so it connects with adjacent sections -->
+    <div class="absolute inset-0 bg-gradient-to-b from-jiupter-void via-transparent to-jiupter-void"></div>
+    <!-- Deep blue color tint to keep brand identity -->
+    <div class="absolute inset-0 bg-jiupter-deep/50"></div>
+  </div>
+
+  <!-- Glowing color accents -->
+  <div class="absolute top-1/4 left-0 w-[500px] h-[500px] rounded-full bg-jiupter-cyan/8 blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-jiupter-gold/8 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+  <div class="absolute inset-0 bg-grid-pattern opacity-10" aria-hidden="true"></div>
+
+  <!-- Top/bottom dividers -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-jiupter-gold/40 to-transparent" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-jiupter-cyan/20 to-transparent" aria-hidden="true"></div>
+
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    <!-- Section header -->
+    <div class="reveal mb-12">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-6">
+        ↳ Vamos começar
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
+        <span class="text-white">Pronto para transformar</span>
+        <br />
+        <span class="text-jiupter-gold" style="text-shadow: 0 0 40px rgba(212,175,55,0.5);">seus dados em resultados?</span>
+      </h2>
+      <p class="text-jiupter-muted text-lg max-w-xl mx-auto">
+        Auditoria gratuita de 45 minutos. Sem compromisso. Você sai com um diagnóstico claro e um plano de ação.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal bg-jiupter-void/70 border border-jiupter-gold/20 rounded-3xl p-8 md:p-10 text-left backdrop-blur-xl" style="box-shadow: 0 0 80px rgba(212,175,55,0.08), 0 0 0 1px rgba(212,175,55,0.1)">
+      <form id="contact-form" class="space-y-5" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name" class="block text-white/70 text-sm mb-2 font-medium">
+              Nome <span class="text-jiupter-cyan">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="Seu nome completo"
+                class="form-input w-full bg-jiupter-void/60 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-jiupter-muted/50 text-sm transition-all duration-300 focus:border-jiupter-cyan/50 focus:bg-jiupter-deep/30"
+              />
+              <div class="form-check absolute right-3 top-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-300">
+                <svg class="w-4 h-4 text-jiupter-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+            </div>
+            <p class="form-error text-red-400 text-xs mt-1.5 hidden">Por favor, insira seu nome.</p>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="block text-white/70 text-sm mb-2 font-medium">
+              Email <span class="text-jiupter-cyan">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="seu@email.com"
+                class="form-input w-full bg-jiupter-void/60 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-jiupter-muted/50 text-sm transition-all duration-300 focus:border-jiupter-cyan/50 focus:bg-jiupter-deep/30"
+              />
+              <div class="form-check absolute right-3 top-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-300">
+                <svg class="w-4 h-4 text-jiupter-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+            </div>
+            <p class="form-error text-red-400 text-xs mt-1.5 hidden">Email inválido.</p>
+          </div>
+        </div>
+
+        <!-- Company -->
+        <div class="form-group">
+          <label for="company" class="block text-white/70 text-sm mb-2 font-medium">
+            Empresa
+          </label>
+          <input
+            type="text"
+            id="company"
+            name="company"
+            placeholder="Nome da sua empresa"
+            class="form-input w-full bg-jiupter-void/60 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-jiupter-muted/50 text-sm transition-all duration-300 focus:border-jiupter-cyan/50 focus:bg-jiupter-deep/30"
+          />
+        </div>
+
+        <!-- Challenge -->
+        <div class="form-group">
+          <label for="challenge" class="block text-white/70 text-sm mb-2 font-medium">
+            Seu principal desafio <span class="text-jiupter-cyan">*</span>
+          </label>
+          <div class="relative">
+            <select
+              id="challenge"
+              name="challenge"
+              required
+              class="form-input appearance-none w-full bg-jiupter-void/60 border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm transition-all duration-300 focus:border-jiupter-cyan/50 focus:bg-jiupter-deep/30 cursor-pointer"
+            >
+              <option value="" disabled selected class="text-jiupter-muted bg-jiupter-void">Selecione seu desafio</option>
+              {challenges.map((c) => (
+                <option value={c} class="bg-jiupter-void">{c}</option>
+              ))}
+            </select>
+            <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-jiupter-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <p class="form-error text-red-400 text-xs mt-1.5 hidden">Selecione um desafio.</p>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          id="submit-btn"
+          class="ripple w-full py-5 text-base font-display font-bold rounded-lg group transition-all duration-300 hover:-translate-y-1"
+          style="background: #D4AF37; color: #0B0C10; box-shadow: 0 0 30px rgba(212,175,55,0.35);"
+          data-track="form_submit"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <span id="btn-text">Agendar auditoria gratuita</span>
+            <svg id="btn-arrow" class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+            <svg id="btn-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <p class="text-jiupter-muted text-xs text-center mt-4">
+          Sem spam. Sem compromisso. Resposta em menos de 24h.
+        </p>
+      </form>
+
+      <!-- Success state -->
+      <div id="form-success" class="hidden text-center py-10">
+        <div class="w-16 h-16 rounded-full bg-jiupter-cyan/15 border border-jiupter-cyan/30 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-jiupter-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl text-white mb-3">Recebemos sua solicitação!</h3>
+        <p class="text-jiupter-muted">
+          Em até 24h nossa equipe entrará em contato para agendar sua auditoria gratuita.
+        </p>
+      </div>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="mt-10 reveal flex flex-wrap items-center justify-center gap-6">
+      {[
+        { icon: '🔒', text: 'Seus dados são seguros' },
+        { icon: '⚡', text: 'Resposta em 24h' },
+        { icon: '🎯', text: 'Sem compromisso' },
+      ].map((item) => (
+        <div class="flex items-center gap-2 text-jiupter-muted text-xs">
+          <span>{item.icon}</span>
+          <span>{item.text}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .form-input {
+    background-color: rgba(11, 12, 16, 0.6);
+  }
+
+  .form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.2);
+    background-color: rgba(27, 42, 78, 0.3);
+  }
+
+  .form-group:has(.form-input:not(:placeholder-shown):valid) .form-check {
+    opacity: 1;
+  }
+
+  .form-group.error .form-input {
+    border-color: rgba(248, 113, 113, 0.5);
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.1);
+  }
+
+  .form-group.error .form-error {
+    display: block;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const successState = document.getElementById('form-success');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const btnText = document.getElementById('btn-text');
+  const btnArrow = document.getElementById('btn-arrow');
+  const btnSpinner = document.getElementById('btn-spinner');
+
+  function validateEmail(email: string) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function setFieldError(input: HTMLInputElement | HTMLSelectElement, hasError: boolean) {
+    const group = input.closest('.form-group');
+    if (hasError) {
+      group?.classList.add('error');
+    } else {
+      group?.classList.remove('error');
+    }
+  }
+
+  // Live validation
+  form?.querySelectorAll('.form-input').forEach((input) => {
+    input.addEventListener('input', () => {
+      const el = input as HTMLInputElement;
+      if (el.id === 'email') {
+        setFieldError(el, el.value.length > 0 && !validateEmail(el.value));
+      } else if (el.required) {
+        setFieldError(el, el.value.trim().length === 0);
+      }
+    });
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = (form.querySelector('#name') as HTMLInputElement).value.trim();
+    const email = (form.querySelector('#email') as HTMLInputElement).value.trim();
+    const challenge = (form.querySelector('#challenge') as HTMLSelectElement).value;
+
+    let isValid = true;
+
+    if (!name) {
+      setFieldError(form.querySelector('#name') as HTMLInputElement, true);
+      isValid = false;
+    }
+
+    if (!email || !validateEmail(email)) {
+      setFieldError(form.querySelector('#email') as HTMLInputElement, true);
+      isValid = false;
+    }
+
+    if (!challenge) {
+      setFieldError(form.querySelector('#challenge') as HTMLSelectElement, true);
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Loading state
+    submitBtn.disabled = true;
+    if (btnText) btnText.textContent = 'Enviando...';
+    if (btnArrow) btnArrow.classList.add('hidden');
+    if (btnSpinner) btnSpinner.classList.remove('hidden');
+
+    // Track GA4
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'form_submit', {
+        event_category: 'conversion',
+        form_name: 'audit_request',
+      });
+    }
+
+    // Simulate submission (replace with real endpoint)
+    await new Promise((r) => setTimeout(r, 1500));
+
+    form.classList.add('hidden');
+    if (successState) successState.classList.remove('hidden');
+  });
+</script>

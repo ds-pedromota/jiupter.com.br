@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(start cmd *)",
+      "Bash(powershell -Command \"Get-Item 'c:/Users/Dell/Documents/projetos/jiupter.com.br/public/favicon.png' | Select-Object Name, Length, Extension\")"
+    ]
+  }
+}

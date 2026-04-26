@@ -1,0 +1,341 @@
+---
+const packages = [
+  {
+    moon: 'Ganimedes',
+    latin: 'Ganymede',
+    tier: 'Full Stack',
+    badge: 'Mais completo',
+    featured: true,
+    description: 'O maior pacote do sistema. Para empresas que querem crescimento total: dados, presença, software e distribuição — tudo integrado.',
+    services: [
+      { label: 'Data Science & Analytics', detail: 'GA4, dashboards, modelagem preditiva' },
+      { label: 'Social Media Strategy', detail: 'Conteúdo, calendário editorial, engajamento' },
+      { label: 'Desenvolvimento de Software', detail: 'Landing pages, automações, integrações' },
+    ],
+    primaryColor: '#00F5FF',
+    bgFrom: '#0d1f3c',
+    bgTo: '#0a1628',
+    borderColor: 'rgba(0, 245, 255, 0.2)',
+    glowColor: 'rgba(0, 245, 255, 0.12)',
+    orbColor: 'rgba(0, 245, 255, 0.08)',
+    surfaceLines: 'ganymede',
+    bgImage: '/giupter-formas-1.jpg',
+    bgImageOpacity: 0.12,
+    bgImageTint: 'rgba(13, 31, 60, 0.70)',
+  },
+  {
+    moon: 'Europa',
+    latin: 'Europa',
+    tier: 'Social',
+    badge: null,
+    featured: false,
+    description: 'Superfície lisa, fissuras que revelam vida abaixo. Para marcas que precisam de presença orgânica forte e consistente nas redes.',
+    services: [
+      { label: 'Social Media Completo', detail: 'Instagram, LinkedIn, TikTok, YouTube' },
+      { label: 'Criação de Conteúdo', detail: 'Copy, design, vídeo e reels' },
+      { label: 'Gestão de Comunidade', detail: 'Moderação, engajamento, crises' },
+    ],
+    primaryColor: '#B8CDD8',
+    bgFrom: '#141a24',
+    bgTo: '#0e1520',
+    borderColor: 'rgba(184, 205, 216, 0.18)',
+    glowColor: 'rgba(184, 205, 216, 0.08)',
+    orbColor: 'rgba(184, 205, 216, 0.06)',
+    surfaceLines: 'europa',
+    bgImage: '/giupter-formas-2.jpg',
+    bgImageOpacity: 0.10,
+    bgImageTint: 'rgba(14, 21, 32, 0.72)',
+  },
+  {
+    moon: 'Io',
+    latin: 'Io',
+    tier: 'Performance',
+    badge: 'Resultado rápido',
+    featured: false,
+    description: 'A lua mais vulcânica do sistema solar. Para quem precisa de resultado imediato — tráfego que converte, ajustado semana a semana.',
+    services: [
+      { label: 'Google Ads', detail: 'Search, Display, Performance Max' },
+      { label: 'Meta Ads', detail: 'Facebook, Instagram, Reels Ads' },
+      { label: 'Gestão de Budget', detail: 'Alocação dinâmica por ROAS' },
+    ],
+    primaryColor: '#D4AF37',
+    bgFrom: '#1c1200',
+    bgTo: '#120d00',
+    borderColor: 'rgba(212, 175, 55, 0.2)',
+    glowColor: 'rgba(212, 175, 55, 0.1)',
+    orbColor: 'rgba(212, 175, 55, 0.07)',
+    surfaceLines: 'io',
+    bgImage: '/giupter-formas.jpg',
+    bgImageOpacity: 0.12,
+    bgImageTint: 'rgba(28, 18, 0, 0.70)',
+  },
+  {
+    moon: 'Calisto',
+    latin: 'Callisto',
+    tier: 'Presença Digital',
+    badge: null,
+    featured: false,
+    description: 'Antiga, sólida, confiável. Para negócios que precisam de uma base digital forte: site profissional e Google Ads que geram leads qualificados.',
+    services: [
+      { label: 'Criação de Site', detail: 'Design, dev, SEO on-page, CRO' },
+      { label: 'Google Ads', detail: 'Campanhas Search + otimização contínua' },
+      { label: 'Analytics Setup', detail: 'GA4, GTM, heatmaps, conversões' },
+    ],
+    primaryColor: '#9090A8',
+    bgFrom: '#111018',
+    bgTo: '#0c0b12',
+    borderColor: 'rgba(144, 144, 168, 0.18)',
+    glowColor: 'rgba(144, 144, 168, 0.08)',
+    orbColor: 'rgba(144, 144, 168, 0.06)',
+    surfaceLines: 'callisto',
+    bgImage: '/giupter-formas-2.jpg',
+    bgImageOpacity: 0.10,
+    bgImageTint: 'rgba(17, 16, 24, 0.72)',
+  },
+];
+---
+
+<section id="packages" class="relative py-32 bg-jiupter-void overflow-hidden">
+  <!-- Jupiter atmosphere background -->
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <img
+      src="/giupter-formas-1.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover opacity-[0.07]"
+      style="transform: scale(1.1);"
+      loading="lazy"
+    />
+    <!-- Strong overlay to keep text readable -->
+    <div class="absolute inset-0 bg-gradient-to-b from-jiupter-void/90 via-jiupter-void/70 to-jiupter-void/95"></div>
+  </div>
+
+  <!-- Star field -->
+  <div class="absolute inset-0" id="starfield" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-grid-pattern opacity-10" aria-hidden="true"></div>
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-jiupter-gold/20 to-transparent" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-4">
+        ↳ Pacotes
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+        As luas de
+        <span class="text-gradient-gold">Júpiter</span>
+      </h2>
+      <p class="max-w-xl mx-auto text-jiupter-muted text-lg leading-relaxed">
+        Quatro pacotes, cada um com o poder de uma lua joviana.
+        Escolha o que orbita o seu negócio.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+      {packages.map((pkg, i) => (
+        <div
+          class={`reveal group flex flex-col rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-3 ${pkg.featured ? 'ring-1 ring-[#00F5FF]/30 xl:scale-[1.02]' : ''}`}
+          style={`
+            background: linear-gradient(160deg, ${pkg.bgFrom}, ${pkg.bgTo});
+            border: 1px solid ${pkg.borderColor};
+            box-shadow: 0 0 40px ${pkg.glowColor};
+            transition-delay: ${i * 80}ms;
+            position: relative;
+          `}
+        >
+          <!-- Jupiter texture layer -->
+          <div class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl" aria-hidden="true">
+            <img
+              src={pkg.bgImage}
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              style={`opacity: ${pkg.bgImageOpacity};`}
+              loading="lazy"
+            />
+            <div class="absolute inset-0" style={`background: ${pkg.bgImageTint};`}></div>
+          </div>
+
+          <!-- Top section: moon sphere + name -->
+          <div class="relative p-6 pb-4">
+            <!-- Background orb (non-interfering) -->
+            <div
+              class="absolute top-0 right-0 w-40 h-40 rounded-full pointer-events-none"
+              style={`background: radial-gradient(circle, ${pkg.orbColor}, transparent 70%); transform: translate(30%, -30%);`}
+            ></div>
+
+            <!-- Badge (inline, não absoluto) -->
+            {pkg.badge && (
+              <div
+                class="inline-flex items-center mb-3 px-2.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider"
+                style={`color: ${pkg.primaryColor}; background: ${pkg.glowColor}; border: 1px solid ${pkg.borderColor};`}
+              >
+                {pkg.badge}
+              </div>
+            )}
+            {!pkg.badge && <div class="mb-3 h-6"></div>}
+
+            <!-- Moon sphere + title row -->
+            <div class="flex items-center gap-4">
+              <!-- Sphere -->
+              <div
+                class="relative w-14 h-14 flex-shrink-0 rounded-full"
+                style={`
+                  background: radial-gradient(circle at 38% 35%, ${pkg.primaryColor}35, ${pkg.primaryColor}08 55%, transparent 75%),
+                              radial-gradient(circle at 65% 65%, rgba(0,0,0,0.7), transparent 60%);
+                  border: 1px solid ${pkg.borderColor};
+                  box-shadow: inset -3px -3px 10px rgba(0,0,0,0.5), 0 0 16px ${pkg.glowColor};
+                `}
+              >
+                <!-- Surface SVG texture -->
+                <svg class="absolute inset-0 w-full h-full rounded-full" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                  {pkg.surfaceLines === 'europa' && (
+                    <>
+                      <path d="M8 30 Q28 18 48 30" stroke="white" stroke-width="0.6" opacity="0.25"/>
+                      <path d="M6 38 Q28 26 50 38" stroke="white" stroke-width="0.4" opacity="0.18"/>
+                      <path d="M18 8 Q26 28 34 48" stroke="white" stroke-width="0.5" opacity="0.2"/>
+                      <path d="M30 6 Q22 28 30 50" stroke="white" stroke-width="0.4" opacity="0.15"/>
+                    </>
+                  )}
+                  {pkg.surfaceLines === 'io' && (
+                    <>
+                      <circle cx="20" cy="18" r="5" fill="#D4AF37" opacity="0.25"/>
+                      <circle cx="36" cy="32" r="3.5" fill="#ff6600" opacity="0.2"/>
+                      <circle cx="16" cy="38" r="4" fill="#D4AF37" opacity="0.15"/>
+                      <circle cx="40" cy="16" r="2.5" fill="#ff4400" opacity="0.2"/>
+                    </>
+                  )}
+                  {pkg.surfaceLines === 'callisto' && (
+                    <>
+                      <circle cx="20" cy="18" r="5" stroke="white" stroke-width="0.6" opacity="0.15" fill="none"/>
+                      <circle cx="36" cy="34" r="3.5" stroke="white" stroke-width="0.5" opacity="0.12" fill="none"/>
+                      <circle cx="16" cy="38" r="2.5" stroke="white" stroke-width="0.5" opacity="0.1" fill="none"/>
+                      <circle cx="40" cy="20" r="2" stroke="white" stroke-width="0.4" opacity="0.1" fill="none"/>
+                    </>
+                  )}
+                  {pkg.surfaceLines === 'ganymede' && (
+                    <>
+                      <path d="M10 22 Q28 16 46 22" stroke="white" stroke-width="0.5" opacity="0.18"/>
+                      <path d="M8 30 Q28 24 48 30" stroke="white" stroke-width="0.4" opacity="0.14"/>
+                      <circle cx="28" cy="28" r="8" stroke="white" stroke-width="0.4" opacity="0.1" fill="none"/>
+                    </>
+                  )}
+                </svg>
+                <!-- Jupiter symbol -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="text-lg font-display font-black" style={`color: ${pkg.primaryColor}; opacity: 0.65;`}>♃</span>
+                </div>
+              </div>
+
+              <!-- Name block -->
+              <div class="min-w-0">
+                <div class="text-xs font-mono uppercase tracking-widest mb-0.5" style={`color: ${pkg.primaryColor};`}>
+                  {pkg.tier}
+                </div>
+                <h3 class="font-display font-black text-2xl lg:text-3xl text-white leading-none">
+                  {pkg.moon}
+                </h3>
+                <div class="text-white/60 text-xs font-mono italic mt-0.5">{pkg.latin}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="mx-6 h-px" style={`background: linear-gradient(90deg, ${pkg.primaryColor}25, transparent);`}></div>
+
+          <!-- Description -->
+          <p class="px-6 pt-4 pb-2 text-white text-sm leading-relaxed">
+            {pkg.description}
+          </p>
+
+          <!-- Services — flex-grow para empurrar o botão pra baixo -->
+          <ul class="px-6 pt-3 pb-5 space-y-3 flex-grow">
+            {pkg.services.map((svc) => (
+              <li class="flex items-start gap-2.5">
+                <div
+                  class="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={`background: ${pkg.glowColor}; border: 1px solid ${pkg.borderColor};`}
+                >
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={`color: ${pkg.primaryColor};`}>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-white text-sm font-semibold leading-snug">{svc.label}</div>
+                  <div class="text-white/70 text-xs mt-0.5">{svc.detail}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <!-- CTA — sempre no bottom -->
+          <div class="px-6 pb-6">
+            <a
+              href="#contact"
+              class="block w-full py-3 text-center text-sm font-display font-bold rounded-xl transition-all duration-300 hover:opacity-90 hover:scale-[1.02]"
+              style={`
+                color: ${pkg.primaryColor};
+                background: ${pkg.glowColor};
+                border: 1px solid ${pkg.borderColor};
+              `}
+              data-track={`package_${pkg.moon.toLowerCase()}_click`}
+            >
+              Saber mais →
+            </a>
+          </div>
+
+          <!-- Bottom accent line on hover -->
+          <div
+            class="h-0.5 w-full package-accent-line"
+            style={`background: linear-gradient(90deg, ${pkg.primaryColor}, transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;`}
+          ></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Footer note -->
+    <div class="mt-14 text-center reveal">
+      <p class="text-jiupter-muted text-sm mb-2">
+        Não sabe qual lua orbita seu negócio?
+      </p>
+      <a href="#contact" class="text-jiupter-cyan text-sm font-medium hover:underline underline-offset-4 transition-all duration-300">
+        Faça uma auditoria gratuita e descobrimos juntos →
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Star field
+  const starfield = document.getElementById('starfield');
+  if (starfield) {
+    for (let i = 0; i < 100; i++) {
+      const el = document.createElement('div');
+      const size = Math.random() * 1.8 + 0.4;
+      el.style.cssText = `
+        position: absolute;
+        width: ${size}px; height: ${size}px;
+        border-radius: 50%; background: white;
+        left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+        opacity: ${Math.random() * 0.4 + 0.05};
+        animation: twinkle ${Math.random() * 4 + 2}s ease-in-out infinite;
+        animation-delay: ${Math.random() * 5}s;
+      `;
+      starfield.appendChild(el);
+    }
+  }
+
+  // Accent lines on hover
+  document.querySelectorAll('#packages .flex.flex-col.rounded-2xl').forEach((card) => {
+    const line = card.querySelector('.package-accent-line') as HTMLElement;
+    if (!line) return;
+    card.addEventListener('mouseenter', () => { line.style.transform = 'scaleX(1)'; });
+    card.addEventListener('mouseleave', () => { line.style.transform = 'scaleX(0)'; });
+  });
+</script>
+
+<style>
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.05; transform: scale(1); }
+    50%       { opacity: 0.45; transform: scale(1.4); }
+  }
+</style>

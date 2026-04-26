@@ -1,0 +1,162 @@
+---
+const steps = [
+  {
+    number: '01',
+    icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-12">
+      <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M16 24l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="12" r="4" fill="currentColor" opacity="0.4"/>
+      <path d="M12 16h6M12 24h4M12 32h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+    tag: 'Dado',
+    title: 'Colete',
+    subtitle: 'Auditoria de dados completa',
+    description: 'Mapeamos todos os seus canais: GA4, UTMs, Meta Ads, Google Ads, WhatsApp. Identificamos onde os dados somem e onde oportunidades se escondem.',
+    metrics: ['GA4 + GTM setup', 'UTM framework', 'Attribution model'],
+    color: 'cyan',
+  },
+  {
+    number: '02',
+    icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-12">
+      <path d="M8 40V28l8-8 8 8 8-14 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="20" r="3" fill="currentColor" opacity="0.5"/>
+      <circle cx="24" cy="28" r="3" fill="currentColor" opacity="0.5"/>
+      <circle cx="32" cy="14" r="3" fill="currentColor" opacity="0.5"/>
+      <circle cx="40" cy="20" r="3" fill="currentColor" opacity="0.5"/>
+    </svg>`,
+    tag: 'Inteligência',
+    title: 'Analise',
+    subtitle: 'Decisões baseadas em evidências',
+    description: 'Transformamos dados brutos em insights acionáveis. Identificamos gargalos de conversão, canais de maior ROI e oportunidades que ninguém estava vendo.',
+    metrics: ['Funil de conversão', 'LTV por canal', 'Budget allocation'],
+    color: 'gold',
+  },
+  {
+    number: '03',
+    icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-12">
+      <path d="M24 8l3.5 10.5H38l-9 6.5 3.5 10.5L24 29l-8.5 6.5 3.5-10.5-9-6.5h10.5L24 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.3"/>
+    </svg>`,
+    tag: 'Crescimento',
+    title: 'Execute',
+    subtitle: 'Estratégia → ROI mensurável',
+    description: 'Implementamos a estratégia com velocidade. Testes semanais, iteração contínua, dashboards em tempo real. Você acompanha cada real investido gerar retorno.',
+    metrics: ['Sprint semanal', 'Dashboard live', 'ROI tracking'],
+    color: 'cyan',
+  },
+];
+---
+
+<section id="how-it-works" class="relative py-32 bg-jiupter-void overflow-hidden">
+  <!-- Background elements -->
+  <div class="absolute inset-0 bg-grid-pattern opacity-20" aria-hidden="true"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-jiupter-deep/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Section header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-4">
+        ↳ Como funciona
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+        3 passos de
+        <span class="text-gradient-gold">dado</span>
+        <span class="text-jiupter-muted"> → </span>
+        <span class="text-jiupter-cyan">decisão</span>
+      </h2>
+      <p class="max-w-xl mx-auto text-jiupter-muted text-lg leading-relaxed">
+        Sem guesswork, sem achismo. Um processo testado que transforma dados em crescimento mensurável.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6 relative">
+      <!-- Connecting line (desktop) -->
+      <div class="hidden lg:block absolute top-24 left-1/3 right-1/3 h-px overflow-hidden" aria-hidden="true">
+        <div class="connecting-line h-full bg-gradient-to-r from-jiupter-cyan via-jiupter-gold to-jiupter-cyan w-0 transition-all duration-1500"></div>
+      </div>
+
+      {steps.map((step, i) => (
+        <div
+          class="reveal card-hover border-animated rounded-2xl p-8 bg-gradient-to-br from-jiupter-deep/40 to-jiupter-void relative overflow-hidden group"
+          style={`transition-delay: ${i * 120}ms`}
+        >
+          <!-- Number bg -->
+          <div class="absolute top-6 right-6 font-display font-black text-7xl text-white/[0.03] select-none pointer-events-none leading-none">
+            {step.number}
+          </div>
+
+          <!-- Tag -->
+          <div class={`inline-flex items-center gap-1.5 mb-6 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider ${step.color === 'cyan' ? 'text-jiupter-cyan bg-jiupter-cyan/10 border border-jiupter-cyan/20' : 'text-jiupter-gold bg-jiupter-gold/10 border border-jiupter-gold/20'}`}>
+            <span class={`w-1 h-1 rounded-full ${step.color === 'cyan' ? 'bg-jiupter-cyan' : 'bg-jiupter-gold'} animate-pulse`}></span>
+            {step.tag}
+          </div>
+
+          <!-- Icon -->
+          <div class={`mb-6 ${step.color === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'} transition-transform duration-500 group-hover:scale-110`}
+            set:html={step.icon}
+          />
+
+          <!-- Content -->
+          <h3 class="font-display font-black text-3xl text-white mb-1">
+            {step.title}
+          </h3>
+          <p class={`font-display font-semibold text-sm mb-4 ${step.color === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`}>
+            {step.subtitle}
+          </p>
+          <p class="text-jiupter-muted text-sm leading-relaxed mb-6">
+            {step.description}
+          </p>
+
+          <!-- Metrics -->
+          <ul class="flex flex-col gap-2">
+            {step.metrics.map((metric) => (
+              <li class="flex items-center gap-2 text-xs text-jiupter-muted">
+                <svg class={`w-3.5 h-3.5 flex-shrink-0 ${step.color === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                {metric}
+              </li>
+            ))}
+          </ul>
+
+          <!-- Hover glow effect -->
+          <div class={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none ${step.color === 'cyan' ? 'shadow-[inset_0_0_60px_rgba(0,245,255,0.05)]' : 'shadow-[inset_0_0_60px_rgba(212,175,55,0.05)]'}`}></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA hint -->
+    <div class="mt-16 text-center reveal">
+      <p class="text-jiupter-muted text-sm">
+        Tudo isso em
+        <span class="text-jiupter-gold font-semibold">12 semanas</span>
+        com ROI mensurável a partir da
+        <span class="text-jiupter-cyan font-semibold">semana 4</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animate connecting line when section is visible
+  const line = document.querySelector('.connecting-line') as HTMLElement;
+  if (line) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              line.style.width = '100%';
+            }, 600);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    const section = document.getElementById('how-it-works');
+    if (section) observer.observe(section);
+  }
+</script>

@@ -1,0 +1,162 @@
+---
+const phases = [
+  {
+    week: '1–2',
+    phase: 'Diagnóstico',
+    color: 'cyan',
+    icon: '🔍',
+    items: ['Auditoria completa GA4/GTM', 'Mapeamento de canais ativos', 'Análise de concorrentes', 'Identificação de quick wins'],
+    roi: null,
+  },
+  {
+    week: '3–4',
+    phase: 'Estratégia',
+    color: 'deep',
+    icon: '⚡',
+    items: ['Plano de ação priorizado', 'Setup de tracking avançado', 'Criação de dashboards', 'Primeiros testes A/B'],
+    roi: null,
+  },
+  {
+    week: '5–8',
+    phase: 'Execução',
+    color: 'gold',
+    icon: '🚀',
+    items: ['Campanhas pagas otimizadas', 'Landing pages redesenhadas', 'Automações WhatsApp', 'Iterações semanais'],
+    roi: '+80–150% ROI esperado',
+  },
+  {
+    week: '9–12',
+    phase: 'Escala',
+    color: 'cyan',
+    icon: '📈',
+    items: ['Escala dos canais vencedores', 'Novos canais testados', 'Redução de CAC', 'Framework de crescimento'],
+    roi: '+300–500% ROI esperado',
+  },
+];
+---
+
+<section id="process" class="relative py-32 bg-jiupter-void overflow-hidden">
+  <!-- Jupiter atmosphere background -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <img
+      src="/giupter-formas-1.jpg"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover"
+      style="opacity: 0.18;"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-jiupter-void/85 via-jiupter-void/60 to-jiupter-void/85"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-jiupter-void/70 via-transparent to-jiupter-void/70"></div>
+  </div>
+
+  <div class="absolute inset-0 bg-grid-pattern opacity-10" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-jiupter-cyan/20 to-transparent" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Section header -->
+    <div class="text-center mb-20 reveal">
+      <span class="inline-block text-jiupter-cyan font-mono text-xs uppercase tracking-widest mb-4">
+        ↳ Nosso processo
+      </span>
+      <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+        12 semanas para
+        <span class="text-gradient-gold">transformação</span>
+      </h2>
+      <p class="max-w-xl mx-auto text-jiupter-muted text-lg">
+        Cada fase é calculada para maximizar ROI enquanto minimiza riscos.
+        Você vê resultados a partir da semana 4.
+      </p>
+    </div>
+
+    <!-- Timeline — Desktop horizontal, Mobile vertical -->
+    <div class="relative">
+      <!-- Desktop: horizontal connector -->
+      <div class="hidden lg:block absolute top-16 left-0 right-0 h-px bg-jiupter-deep/60" aria-hidden="true">
+        <div id="timeline-progress" class="h-full bg-gradient-to-r from-jiupter-cyan via-jiupter-gold to-jiupter-cyan w-0 transition-all duration-2000"></div>
+      </div>
+
+      <!-- Mobile: vertical connector -->
+      <div class="lg:hidden absolute left-6 top-0 bottom-0 w-px bg-jiupter-deep/60" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6">
+        {phases.map((phase, i) => (
+          <div
+            class="reveal group relative pl-16 lg:pl-0"
+            style={`transition-delay: ${i * 150}ms`}
+          >
+            <!-- Step circle -->
+            <div class={`absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-10 w-12 h-12 rounded-full border-2 flex items-center justify-center text-xl transition-all duration-300 z-10 bg-jiupter-void
+              ${phase.color === 'cyan' ? 'border-jiupter-cyan/50 group-hover:border-jiupter-cyan group-hover:shadow-cyan-glow' : phase.color === 'gold' ? 'border-jiupter-gold/50 group-hover:border-jiupter-gold group-hover:shadow-gold-glow' : 'border-jiupter-deep group-hover:border-jiupter-cyan/40'}`}
+            >
+              {phase.icon}
+            </div>
+
+            <!-- Card -->
+            <div class={`lg:mt-24 p-6 rounded-2xl border transition-all duration-300 bg-jiupter-void/60 group-hover:-translate-y-2
+              ${phase.color === 'cyan' ? 'border-jiupter-cyan/15 group-hover:border-jiupter-cyan/30' : phase.color === 'gold' ? 'border-jiupter-gold/15 group-hover:border-jiupter-gold/30' : 'border-white/5 group-hover:border-white/10'}`}
+            >
+              <!-- Week badge -->
+              <div class="inline-flex items-center gap-1.5 mb-4 px-2.5 py-1 rounded-md bg-jiupter-deep text-jiupter-muted text-xs font-mono">
+                Semana {phase.week}
+              </div>
+
+              <h3 class={`font-display font-bold text-xl mb-4 ${phase.color === 'cyan' ? 'text-jiupter-cyan' : phase.color === 'gold' ? 'text-jiupter-gold' : 'text-white'}`}>
+                {phase.phase}
+              </h3>
+
+              <ul class="space-y-2 mb-4">
+                {phase.items.map((item) => (
+                  <li class="flex items-start gap-2 text-jiupter-muted text-sm">
+                    <span class={`mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0 ${phase.color === 'cyan' ? 'bg-jiupter-cyan' : phase.color === 'gold' ? 'bg-jiupter-gold' : 'bg-jiupter-muted'}`}></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {phase.roi && (
+                <div class="mt-4 pt-4 border-t border-white/5">
+                  <span class="text-jiupter-gold text-xs font-semibold font-mono">{phase.roi}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="mt-16 text-center reveal">
+      <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-jiupter-gold/20 bg-jiupter-gold/5">
+        <svg class="w-5 h-5 text-jiupter-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p class="text-jiupter-muted text-sm">
+          Resultados variam por mercado. Nossa média histórica é
+          <span class="text-jiupter-gold font-semibold"> 3.5× ROI em 90 dias</span>.
+          Auditoria gratuita revela seu potencial específico.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const progressBar = document.getElementById('timeline-progress');
+  if (progressBar) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              progressBar.style.width = '100%';
+            }, 400);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    const section = document.getElementById('process');
+    if (section) observer.observe(section);
+  }
+</script>
