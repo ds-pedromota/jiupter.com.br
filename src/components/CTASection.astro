@@ -293,8 +293,25 @@ const challenges = [
       });
     }
 
-    // Simulate submission (replace with real endpoint)
-    await new Promise((r) => setTimeout(r, 1500));
+    // Enviar para Google Apps Script
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwff2qZFTXf4khOM0CPnMwkECLP_PYdaUxvVLrEip7uT9ybdy8mweAIwr0L8LxEyVtTaw/exec';
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome:    name,
+          email:   email,
+          empresa: (form.querySelector('#company') as HTMLInputElement).value.trim(),
+          desafio: challenge,
+          origem:  window.location.hostname,
+        }),
+      });
+    } catch (err) {
+      console.error('Erro ao enviar formulário:', err);
+    }
 
     form.classList.add('hidden');
     if (successState) successState.classList.remove('hidden');
