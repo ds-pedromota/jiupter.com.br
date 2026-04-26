@@ -1,45 +1,9 @@
 ---
 const stats = [
-  { value: 350, suffix: '%', label: 'ROI médio em 90 dias', color: 'gold' },
-  { value: 30, suffix: '+', label: 'Clientes atendidos', color: 'cyan' },
-  { value: 12, suffix: 'sem', label: 'Até resultados mensuráveis', color: 'gold' },
-  { value: 98, suffix: '%', label: 'Taxa de retenção', color: 'cyan' },
-];
-
-const cases = [
-  {
-    client: 'Senaf',
-    industry: 'Eventos B2B',
-    period: '120 dias',
-    roi: '3.5×',
-    headline: 'Conversão de 12% para 34%',
-    keyMetric: { label: 'CPL', before: 'R$180', after: 'R$62' },
-    tags: ['Google Ads', 'CRO'],
-    accent: 'gold',
-    featured: true,
-  },
-  {
-    client: 'TechLoja',
-    industry: 'E-commerce',
-    period: '90 dias',
-    roi: '4.8×',
-    headline: '+R$240k de receita com Meta Ads',
-    keyMetric: { label: 'ROAS', before: '2.1×', after: '5.4×' },
-    tags: ['Meta Ads', 'Creative'],
-    accent: 'cyan',
-    featured: false,
-  },
-  {
-    client: 'ClinicaVida',
-    industry: 'Saúde & Wellness',
-    period: '60 dias',
-    roi: '5.2×',
-    headline: 'Agendamentos triplicados em 2 meses',
-    keyMetric: { label: 'Agendamentos', before: '45/mês', after: '142/mês' },
-    tags: ['WhatsApp', 'Google Ads'],
-    accent: 'gold',
-    featured: false,
-  },
+  { value: 35, suffix: '×', label: 'ROI em 120 dias', color: 'gold', display: '3.5×' },
+  { value: 34, suffix: '%', label: 'Taxa de conversão', color: 'cyan', display: null },
+  { value: 65, suffix: '%', label: 'Redução no CPL', color: 'gold', display: null },
+  { value: 120, suffix: 'd', label: 'Do início ao resultado', color: 'cyan', display: null },
 ];
 ---
 
@@ -90,76 +54,67 @@ const cases = [
             ${stat.color === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`}
             style="font-size: clamp(2.5rem, 5vw, 4rem);"
           >
-            <span data-counter data-target={stat.value}>0</span><span class="text-[60%] ml-1">{stat.suffix}</span>
+            {stat.display
+              ? <span>{stat.display}</span>
+              : <><span data-counter data-target={stat.value}>0</span><span class="text-[60%] ml-1">{stat.suffix}</span></>
+            }
           </div>
           <p class="relative text-white/70 text-xs font-medium uppercase tracking-wide leading-snug">{stat.label}</p>
         </div>
       ))}
     </div>
 
-    <!-- Case studies — simplified -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      {cases.map((c, i) => (
-        <div
-          class={`reveal group relative rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2
-            ${c.accent === 'cyan'
-              ? 'bg-gradient-to-br from-jiupter-deep/60 to-jiupter-void border border-jiupter-cyan/15 hover:border-jiupter-cyan/35 hover:shadow-cyan-glow'
-              : 'bg-gradient-to-br from-jiupter-deep/60 to-jiupter-void border border-jiupter-gold/15 hover:border-jiupter-gold/35 hover:shadow-gold-glow'}
-            ${c.featured ? 'ring-1 ring-jiupter-gold/25' : ''}`}
-          style={`transition-delay: ${i * 100}ms`}
-        >
-          <div class="p-7">
-            <!-- Client + ROI -->
-            <div class="flex items-start justify-between mb-5">
-              <div>
-                <div class="font-display font-black text-2xl text-white leading-none">{c.client}</div>
-                <div class="text-white/40 text-xs mt-1 font-mono">{c.industry} · {c.period}</div>
-              </div>
-              <div class="text-right flex-shrink-0 ml-4">
-                <div class={`font-display font-black text-4xl leading-none ${c.accent === 'cyan' ? 'text-jiupter-cyan' : 'text-gradient-gold'}`}>
-                  {c.roi}
-                </div>
-                <div class="text-white/40 text-xs mt-0.5">ROI</div>
-              </div>
+    <!-- Case study — Senaf -->
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="group relative rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 bg-gradient-to-br from-jiupter-deep/60 to-jiupter-void border border-jiupter-gold/20 hover:border-jiupter-gold/40 hover:shadow-gold-glow ring-1 ring-jiupter-gold/10">
+        <div class="p-8 md:p-10">
+          <!-- Header -->
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="text-jiupter-gold font-mono text-xs uppercase tracking-widest mb-1">Case real · 2026</div>
+              <div class="font-display font-black text-3xl text-white leading-none">Senaf</div>
+              <div class="text-white/40 text-xs mt-1 font-mono">Eventos B2B · 120 dias</div>
             </div>
-
-            <!-- Headline -->
-            <p class="text-white font-display font-bold text-base leading-snug mb-5">
-              {c.headline}
-            </p>
-
-            <!-- Single key metric -->
-            <div class={`flex items-center justify-between px-4 py-3 rounded-xl mb-5
-              ${c.accent === 'cyan' ? 'bg-jiupter-cyan/8 border border-jiupter-cyan/15' : 'bg-jiupter-gold/8 border border-jiupter-gold/15'}`}
-            >
-              <span class="text-white/60 text-xs font-mono">{c.keyMetric.label}</span>
-              <div class="flex items-center gap-2 text-xs font-mono">
-                <span class="text-red-400/70 line-through">{c.keyMetric.before}</span>
-                <svg class={`w-3 h-3 ${c.accent === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-                <span class={`font-bold ${c.accent === 'cyan' ? 'text-jiupter-cyan' : 'text-jiupter-gold'}`}>{c.keyMetric.after}</span>
-              </div>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex gap-2">
-              {c.tags.map((tag) => (
-                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-white/50 text-xs border border-white/8 font-mono">
-                  {tag}
-                </span>
-              ))}
+            <div class="text-right flex-shrink-0 ml-6">
+              <div class="font-display font-black text-6xl leading-none text-gradient-gold">3.5×</div>
+              <div class="text-white/40 text-xs mt-1">ROI</div>
             </div>
           </div>
 
-          <!-- Bottom color bar -->
-          <div class={`h-0.5 w-0 group-hover:w-full transition-all duration-500
-            ${c.accent === 'cyan'
-              ? 'bg-gradient-to-r from-jiupter-cyan to-transparent'
-              : 'bg-gradient-to-r from-jiupter-gold to-transparent'}`}
-          ></div>
+          <!-- Headline -->
+          <p class="text-white font-display font-bold text-xl leading-snug mb-8">
+            De 12% para 34% de conversão em inscrições de eventos
+          </p>
+
+          <!-- 3 métricas lado a lado -->
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            {[
+              { label: 'Conv. rate', before: '12%', after: '34%' },
+              { label: 'CPL', before: 'R$180', after: 'R$62' },
+              { label: 'ROAS', before: '1.8×', after: '4.2×' },
+            ].map(m => (
+              <div class="bg-jiupter-gold/8 border border-jiupter-gold/15 rounded-xl px-4 py-3 text-center">
+                <div class="text-white/50 text-xs font-mono mb-2">{m.label}</div>
+                <div class="flex items-center justify-center gap-2 text-xs font-mono">
+                  <span class="text-red-400/60 line-through">{m.before}</span>
+                  <span class="text-jiupter-gold">→</span>
+                  <span class="text-jiupter-gold font-bold">{m.after}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Tags -->
+          <div class="flex gap-2">
+            {['Google Ads', 'GA4', 'CRO'].map((tag: string) => (
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-white/50 text-xs border border-white/8 font-mono">
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
-      ))}
+        <div class="h-0.5 w-0 group-hover:w-full transition-all duration-500 bg-gradient-to-r from-jiupter-gold to-transparent"></div>
+      </div>
     </div>
 
     <!-- CTA -->
