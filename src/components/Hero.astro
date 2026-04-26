@@ -1,72 +1,89 @@
 ---
 ---
 
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-jiupter-void" id="hero">
-  <!-- Jupiter video background -->
+<!-- Intro overlay — cobre tudo e some em sequência -->
+<div id="intro-overlay" class="fixed inset-0 z-[100] bg-jiupter-void pointer-events-none" aria-hidden="true">
+  <!-- Scanline sweep -->
+  <div id="intro-scanline" class="absolute left-0 right-0 h-[2px] bg-jiupter-cyan/60" style="top: -2px; box-shadow: 0 0 20px 4px rgba(0,245,255,0.4);"></div>
+  <!-- Counter / loading text -->
+  <div id="intro-counter" class="absolute bottom-12 right-12 font-mono text-jiupter-cyan/40 text-xs tracking-widest">
+    JIUPTER.SYS / BOOT
+  </div>
+</div>
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: transparent;" id="hero">
+
+  <!-- VIDEO — fixo na viewport -->
   <video
-    class="absolute inset-0 w-full h-full object-cover"
-    style="opacity: 0.28; transform: scale(1.05);"
+    id="hero-video"
+    class="fixed inset-0 w-full h-full object-cover"
+    style="z-index: 0; opacity: 0; transform: scale(1.12); filter: saturate(0) brightness(0.6); transition: none;"
     autoplay muted loop playsinline
     aria-hidden="true"
-    id="hero-video"
   >
     <source src="/giupter-video.mp4" type="video/mp4" />
   </video>
 
-  <!-- Animated canvas on top of video -->
-  <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-30" aria-hidden="true"></canvas>
+  <!-- Grain/noise layer -->
+  <canvas id="grain-canvas" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index:2; opacity: 0.04; mix-blend-mode: screen;" aria-hidden="true"></canvas>
 
-  <!-- Deep dark overlay to maintain readability -->
-  <div class="absolute inset-0 bg-jiupter-void/55" aria-hidden="true"></div>
+  <!-- Scanlines CSS overlay -->
+  <div class="scanlines absolute inset-0 pointer-events-none" style="z-index:2;" aria-hidden="true"></div>
 
-  <!-- Directional gradient overlays -->
-  <div class="absolute inset-0 bg-gradient-to-br from-jiupter-deep/50 via-transparent to-jiupter-void/70" aria-hidden="true"></div>
-  <div class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-jiupter-void to-transparent" aria-hidden="true"></div>
-  <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-jiupter-void/60 to-transparent" aria-hidden="true"></div>
+  <!-- Chromatic aberration flash layer -->
+  <div id="chroma-layer" class="absolute inset-0 pointer-events-none opacity-0" aria-hidden="true"
+    style="z-index:2; background: linear-gradient(135deg, rgba(255,0,0,0.03) 0%, transparent 50%, rgba(0,0,255,0.03) 100%);"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-0" style="z-index:2;" aria-hidden="true"></canvas>
+
+  <!-- Dark overlays — z-index acima do vídeo fixo -->
+  <div class="absolute inset-0 bg-jiupter-void/50" style="z-index: 1;" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-jiupter-deep/40 via-transparent to-jiupter-void/60" style="z-index: 1;" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-jiupter-void to-transparent" style="z-index: 1;" aria-hidden="true"></div>
+  <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-jiupter-void/60 to-transparent" style="z-index: 1;" aria-hidden="true"></div>
 
   <!-- Hero content -->
   <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 text-center">
-    <!-- Eyebrow label -->
-    <div class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-jiupter-cyan/20 bg-jiupter-cyan/5 text-jiupter-cyan text-xs font-mono uppercase tracking-widest opacity-0 animate-fade-in" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+
+    <!-- Eyebrow -->
+    <div id="hero-eyebrow" class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-jiupter-cyan/20 bg-jiupter-cyan/5 text-jiupter-cyan text-xs font-mono uppercase tracking-widest"
+      style="opacity: 0; transform: translateY(10px);">
       <span class="w-1.5 h-1.5 rounded-full bg-jiupter-cyan animate-pulse"></span>
       Growth · Data · Decisão
     </div>
 
-    <!-- Main headline — staggered reveal -->
+    <!-- Headline — cada palavra com clip-path wipe -->
     <h1 class="font-display font-black leading-none mb-6" id="hero-headline">
-      <span class="block text-5xl md:text-7xl lg:text-8xl xl:text-9xl mt-3 opacity-0 reveal-word" style="--delay: 1.1s;">
-        <span class="text-jiupter-cyan">Sem achismo</span>
-        <span class="text-white"><br>Só decisão.</span>
+      <span class="word-wrap block overflow-hidden">
+        <span class="word-line text-jiupter-cyan text-5xl md:text-7xl lg:text-8xl xl:text-9xl inline-block" style="transform: translateY(110%);">Sem achismo</span>
+      </span>
+      <span class="word-wrap block overflow-hidden">
+        <span class="word-line text-white text-5xl md:text-7xl lg:text-8xl xl:text-9xl inline-block" style="transform: translateY(110%);">Só decisão.</span>
       </span>
     </h1>
 
     <!-- Sub-headline -->
-    <p class="max-w-2xl mx-auto text-jiupter-muted text-lg md:text-xl leading-relaxed mb-10 opacity-0 animate-slide-up" style="animation-delay: 1.5s; animation-fill-mode: forwards;">
+    <p id="hero-sub" class="max-w-2xl mx-auto text-jiupter-muted text-lg md:text-xl leading-relaxed mb-10"
+      style="opacity: 0; transform: translateY(20px);">
       Growth guiada por dados, executada com precisão.<br class="hidden md:block" />
       Transforme seus resultados e ganhe
       <span class="text-jiupter-gold font-semibold">5× ROI em 90 dias.</span>
     </p>
 
-    <!-- CTA buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-slide-up" style="animation-delay: 1.8s; animation-fill-mode: forwards;">
-      <a
-        href="#contact"
-        class="btn-primary ripple text-base px-10 py-4 animate-glow-pulse"
-        data-track="hero_cta_primary"
-      >
-        <span class="flex items-center text-white gap-2">
-          Escale seu negócio
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-          </svg>
-        </span>
+    <!-- CTAs -->
+    <div id="hero-ctas" class="flex flex-col sm:flex-row items-center justify-center gap-4"
+      style="opacity: 0; transform: translateY(20px);">
+      <a href="#contact"
+        class="ripple text-base px-10 py-4 font-display font-bold rounded-lg transition-all duration-300 hover:-translate-y-1"
+        style="background: #D4AF37; color: #0B0C10; box-shadow: 0 0 30px rgba(212,175,55,0.4);"
+        data-track="hero_cta_primary">
+        Escale seu negócio →
       </a>
-      <a
-        href="#how-it-works"
+      <a href="#how-it-works"
         class="btn-secondary text-base px-10 py-4"
-        data-track="hero_cta_secondary"
-      >
-        <span class="flex items-center text-white gap-2">
+        data-track="hero_cta_secondary">
+        <span class="flex items-center gap-2">
           Veja nosso método
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -75,11 +92,12 @@
       </a>
     </div>
 
-    <!-- Social proof strip -->
-    <div class="mt-16 flex flex-col sm:flex-row items-center justify-center gap-6 opacity-0 animate-fade-in" style="animation-delay: 2.2s; animation-fill-mode: forwards;">
+    <!-- Social proof -->
+    <div id="hero-social" class="mt-16 flex flex-col sm:flex-row items-center justify-center gap-6"
+      style="opacity: 0;">
       <div class="flex -space-x-3">
         {[1,2,3,4,5].map((i) => (
-          <div class={`w-9 h-9 rounded-full border-2 border-jiupter-void bg-jiupter-deep flex items-center justify-center text-xs font-bold text-jiupter-gold`}>
+          <div class="w-9 h-9 rounded-full border-2 border-jiupter-void bg-jiupter-deep flex items-center justify-center text-xs font-bold text-jiupter-gold">
             {String.fromCharCode(64 + i)}
           </div>
         ))}
@@ -98,7 +116,7 @@
   </div>
 
   <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in" style="animation-delay: 2.5s; animation-fill-mode: forwards;">
+  <div id="hero-scroll" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="opacity: 0;">
     <span class="text-jiupter-muted text-xs font-mono uppercase tracking-widest">Scroll</span>
     <div class="w-5 h-9 rounded-full border border-jiupter-muted/30 flex items-start justify-center p-1.5">
       <div class="w-1 h-2 rounded-full bg-jiupter-cyan animate-bounce"></div>
@@ -107,124 +125,258 @@
 </section>
 
 <style>
-  .reveal-word {
-    animation: slideUpReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    animation-delay: var(--delay);
+  /* Scanlines */
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
   }
 
-  @keyframes slideUpReveal {
-    from {
-      opacity: 0;
-      transform: translateY(40px) skewY(2deg);
-      filter: blur(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) skewY(0deg);
-      filter: blur(0);
-    }
+  /* Slow video zoom-out */
+  @keyframes videoReveal {
+    from { opacity: 0; transform: scale(1.12); filter: saturate(0) brightness(0.5); }
+    to   { opacity: 0.3; transform: scale(1.0); filter: saturate(1) brightness(0.8); }
+  }
+
+  /* Glitch frames */
+  @keyframes glitch {
+    0%   { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 0); }
+    20%  { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+    40%  { clip-path: inset(40% 0 30% 0); transform: translate(-2px, 1px); }
+    60%  { clip-path: inset(10% 0 70% 0); transform: translate(2px, -1px); }
+    80%  { clip-path: inset(70% 0 5% 0);  transform: translate(-1px, 2px); }
+    100% { clip-path: inset(0% 0 100% 0); transform: translate(0, 0); }
+  }
+
+  @keyframes glitchRed {
+    0%   { clip-path: inset(30% 0 50% 0); transform: translate(-4px, 1px); opacity: 0.6; }
+    50%  { clip-path: inset(55% 0 20% 0); transform: translate(4px, -1px); opacity: 0.4; }
+    100% { clip-path: inset(0 0 100% 0);  opacity: 0; }
+  }
+
+  .glitch-el::before,
+  .glitch-el::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    font: inherit;
+    color: inherit;
+  }
+  .glitch-el::before {
+    color: #00F5FF;
+    animation: glitch 0.2s steps(1) forwards;
+  }
+  .glitch-el::after {
+    color: #D4AF37;
+    animation: glitchRed 0.2s steps(1) forwards;
+    animation-delay: 0.05s;
   }
 </style>
 
 <script>
-  // Animated canvas — connected nodes effect
+  // ─── Utility ──────────────────────────────────────────────────
+  const ease = (t: number) => t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+
+  function animate(duration: number, onUpdate: (p: number) => void, onDone?: () => void) {
+    const start = performance.now();
+    function frame(now: number) {
+      const p = Math.min((now - start) / duration, 1);
+      onUpdate(ease(p));
+      if (p < 1) requestAnimationFrame(frame);
+      else onDone?.();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function fadeIn(el: HTMLElement, duration: number, delay = 0) {
+    setTimeout(() => {
+      animate(duration, (p) => { el.style.opacity = String(p); });
+    }, delay);
+  }
+
+  function slideUp(el: HTMLElement, duration: number, delay = 0) {
+    setTimeout(() => {
+      animate(duration, (p) => {
+        el.style.opacity = String(p);
+        el.style.transform = `translateY(${(1 - p) * 20}px)`;
+      });
+    }, delay);
+  }
+
+  // ─── 1. Scanline sweep intro ──────────────────────────────────
+  const overlay  = document.getElementById('intro-overlay') as HTMLElement;
+  const scanline = document.getElementById('intro-scanline') as HTMLElement;
+  const counter  = document.getElementById('intro-counter') as HTMLElement;
+
+  let scanY = 0;
+  const scanDuration = 900;
+  const scanStart = performance.now();
+
+  function sweepScan(now: number) {
+    const p = Math.min((now - scanStart) / scanDuration, 1);
+    scanY = p * 100;
+    scanline.style.top = scanY + 'vh';
+    if (p < 1) {
+      requestAnimationFrame(sweepScan);
+    } else {
+      // Fade out overlay
+      animate(400, (p) => { overlay.style.opacity = String(1 - p); }, () => {
+        overlay.style.display = 'none';
+      });
+    }
+  }
+  requestAnimationFrame(sweepScan);
+
+  // ─── 2. Video reveal ─────────────────────────────────────────
+  const video = document.getElementById('hero-video') as HTMLVideoElement;
+  setTimeout(() => {
+    video.style.transition = 'opacity 1.8s ease, transform 8s cubic-bezier(0.25,0.46,0.45,0.94), filter 2s ease';
+    video.style.opacity    = '0.3';
+    video.style.transform  = 'scale(1.0)';
+    video.style.filter     = 'saturate(1) brightness(0.8)';
+  }, 600);
+
+  // ─── 3. Particle canvas ──────────────────────────────────────
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
+  setTimeout(() => {
+    canvas.style.transition = 'opacity 1s ease';
+    canvas.style.opacity = '0.3';
+  }, 1200);
+
   if (canvas) {
     const ctx = canvas.getContext('2d')!;
     let w = canvas.width = window.innerWidth;
     let h = canvas.height = window.innerHeight;
     let mouseX = w / 2, mouseY = h / 2;
 
-    const CYAN = '#00F5FF';
-    const GOLD = '#D4AF37';
-    const DEEP = '#1B2A4E';
-
-    interface Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      r: number;
-      color: string;
-    }
-
-    const particles: Particle[] = [];
-    const count = Math.min(Math.floor(w * h / 18000), 80);
-
+    const particles: { x:number; y:number; vx:number; vy:number; r:number; hue:number }[] = [];
+    const count = Math.min(Math.floor(w * h / 20000), 70);
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 2 + 1,
-        color: Math.random() > 0.7 ? GOLD : (Math.random() > 0.5 ? CYAN : DEEP),
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.5,
+        hue: Math.random() > 0.6 ? 45 : 186,
       });
     }
 
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
 
-    function draw() {
+    function drawParticles() {
       ctx.clearRect(0, 0, w, h);
-
-      // Draw connections
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 130) {
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 245, 255, ${(1 - dist / 130) * 0.12})`;
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `hsla(186,100%,50%,${(1-d/120)*0.1})`;
+            ctx.lineWidth = 0.4;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
           }
         }
-
-        // Mouse connections
         const mdx = particles[i].x - mouseX;
         const mdy = particles[i].y - mouseY;
-        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 180) {
+        const md = Math.sqrt(mdx*mdx + mdy*mdy);
+        if (md < 160) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - mdist / 180) * 0.25})`;
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = `hsla(45,70%,55%,${(1-md/160)*0.2})`;
+          ctx.lineWidth = 0.6;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouseX, mouseY);
           ctx.stroke();
         }
-      }
-
-      // Draw particles
-      particles.forEach((p) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color === CYAN ? 'rgba(0,245,255,0.6)' :
-                        p.color === GOLD ? 'rgba(212,175,55,0.5)' :
-                        'rgba(27,42,78,0.8)';
+        ctx.arc(particles[i].x, particles[i].y, particles[i].r, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${particles[i].hue},100%,60%,0.55)`;
         ctx.fill();
-
-        // Update
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      });
-
-      requestAnimationFrame(draw);
+        particles[i].x += particles[i].vx;
+        particles[i].y += particles[i].vy;
+        if (particles[i].x < 0 || particles[i].x > w) particles[i].vx *= -1;
+        if (particles[i].y < 0 || particles[i].y > h) particles[i].vy *= -1;
+      }
+      requestAnimationFrame(drawParticles);
     }
-
-    draw();
-
-    window.addEventListener('resize', () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    });
+    drawParticles();
+    window.addEventListener('resize', () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; });
   }
+
+  // ─── 4. Grain canvas ────────────────────────────────────────
+  const grain = document.getElementById('grain-canvas') as HTMLCanvasElement;
+  if (grain) {
+    const gc = grain.getContext('2d')!;
+    grain.width = 256; grain.height = 256;
+    function drawGrain() {
+      const img = gc.createImageData(256, 256);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.random() * 255 | 0;
+        img.data[i] = img.data[i+1] = img.data[i+2] = v;
+        img.data[i+3] = 18;
+      }
+      gc.putImageData(img, 0, 0);
+    }
+    setInterval(drawGrain, 80);
+  }
+
+  // ─── 5. Text reveal sequence ────────────────────────────────
+  const words   = document.querySelectorAll<HTMLElement>('.word-line');
+  const eyebrow = document.getElementById('hero-eyebrow') as HTMLElement;
+  const sub     = document.getElementById('hero-sub') as HTMLElement;
+  const ctas    = document.getElementById('hero-ctas') as HTMLElement;
+  const social  = document.getElementById('hero-social') as HTMLElement;
+  const scroll  = document.getElementById('hero-scroll') as HTMLElement;
+
+  // Eyebrow
+  slideUp(eyebrow, 600, 800);
+
+  // Words slide up from overflow hidden
+  words.forEach((word, i) => {
+    setTimeout(() => {
+      word.style.transition = `transform 0.9s cubic-bezier(0.16,1,0.3,1)`;
+      word.style.transform  = 'translateY(0)';
+    }, 1100 + i * 180);
+  });
+
+  // Glitch burst on first word after reveal
+  setTimeout(() => {
+    const first = words[0];
+    if (first) {
+      first.classList.add('glitch-el');
+      first.setAttribute('data-text', first.textContent || '');
+      setTimeout(() => first.classList.remove('glitch-el'), 250);
+    }
+  }, 1350);
+
+  // Rest of content
+  slideUp(sub,    700, 1900);
+  slideUp(ctas,   700, 2200);
+  fadeIn(social,  600, 2600);
+  fadeIn(scroll,  500, 3000);
+
+  // ─── 6. Chromatic aberration flash ───────────────────────────
+  const chroma = document.getElementById('chroma-layer') as HTMLElement;
+  setTimeout(() => {
+    chroma.style.transition = 'opacity 0.05s';
+    chroma.style.opacity = '1';
+    setTimeout(() => { chroma.style.opacity = '0'; }, 80);
+    setTimeout(() => { chroma.style.opacity = '0.6'; }, 130);
+    setTimeout(() => { chroma.style.opacity = '0'; }, 180);
+  }, 1050);
+
+  // ─── 7. Fade vídeo ao sair do hero ──────────────────────────
+  const hero = document.getElementById('hero') as HTMLElement;
+  window.addEventListener('scroll', () => {
+    const heroH = hero?.offsetHeight ?? window.innerHeight;
+    const p = Math.min(window.scrollY / (heroH * 0.6), 1);
+    if (video) video.style.opacity = String(0.3 * (1 - p * 0.85));
+  }, { passive: true });
 </script>
