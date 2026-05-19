@@ -1,4 +1,4 @@
-// Jiupter — Formulário de contato
+// Jiupter Formulário de contato
 // Configurações
 const EMAIL_DESTINO = 'devjpmota@gmail.com';
 const NOME_PLANILHA  = 'Leads Jiupter';

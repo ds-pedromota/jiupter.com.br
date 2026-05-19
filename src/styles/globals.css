@@ -89,7 +89,7 @@ body:has(button:hover) .cursor-custom {
   background: var(--color-gold);
 }
 
-/* Animate on scroll — initial states */
+/* Animate on scroll initial states */
 .reveal {
   opacity: 0;
   transform: translateY(30px);

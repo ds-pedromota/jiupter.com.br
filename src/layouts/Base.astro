@@ -6,9 +6,9 @@ export interface Props {
 }
 
 const {
-  title = 'Jiupter — Do dado à decisão',
-  description = 'Growth strategy guiada por dados, executada com precisão. Transforme seus resultados e ganhe 3-5x ROI em 90 dias.',
-  ogImage = '/og-image.jpg',
+  title = 'Jiupter Seu negócio vendendo mais. Todo mês.',
+  description = 'A Jiupter cuida de tudo que faz seu cliente chegar até você anúncios, site, dados e automação. Conversa gratuita de 45 minutos. Sem compromisso.',
+  ogImage = '/og-image.svg',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -28,7 +28,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={`https://jiupter.com.br${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Jiupter" />
 
