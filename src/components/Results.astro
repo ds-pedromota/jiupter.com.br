@@ -31,11 +31,11 @@ const stats = [
         ↳ Resultados reais
       </span>
       <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
-        Números que
-        <span class="text-gradient-gold">não mentem</span>
+        Resultados reais,
+        <span class="text-gradient-gold">de clientes reais</span>
       </h2>
       <p class="text-jiupter-muted text-base">
-        Cases documentados. Sem inflação, sem achismo.
+        Sem números inventados. O que está aqui é o que aconteceu de verdade.
       </p>
     </div>
 
@@ -71,9 +71,9 @@ const stats = [
           <!-- Header -->
           <div class="flex items-start justify-between mb-6">
             <div>
-              <div class="text-jiupter-gold font-mono text-xs uppercase tracking-widest mb-1">Case real · 2026</div>
+              <div class="text-jiupter-gold font-mono text-xs uppercase tracking-widest mb-1">Case real · Senaf Financing</div>
               <div class="font-display font-black text-3xl text-white leading-none">Senaf</div>
-              <div class="text-white/40 text-xs mt-1 font-mono">Eventos B2B · 120 dias</div>
+              <div class="text-white/40 text-xs mt-1 font-mono">Regularização veicular · São José dos Campos · 120 dias</div>
             </div>
             <div class="text-right flex-shrink-0 ml-6">
               <div class="font-display font-black text-6xl leading-none text-gradient-gold">3.5×</div>
@@ -82,8 +82,11 @@ const stats = [
           </div>
 
           <!-- Headline -->
+          <p class="text-white/60 text-sm leading-relaxed mb-3">
+            Chegaram até nós sem rastreamento, sem conversão configurada e com campanha rodando no escuro. Estruturamos o rastreamento completo, configuramos os anúncios no Google com segmentação correta e criamos a landing page de captação de leads.
+          </p>
           <p class="text-white font-display font-bold text-xl leading-snug mb-8">
-            De 12% para 34% de conversão em inscrições de eventos
+            De 12% para 34% de conversão em 120 dias
           </p>
 
           <!-- 3 métricas lado a lado -->
@@ -104,6 +107,11 @@ const stats = [
             ))}
           </div>
 
+          <!-- Quote -->
+          <blockquote class="border-l-2 border-jiupter-gold/40 pl-4 mb-6">
+            <p class="text-white/60 text-sm italic leading-relaxed">"Antes não sabíamos de onde vinham os clientes. Hoje sabemos exatamente o que cada real investido gerou."</p>
+          </blockquote>
+
           <!-- Tags -->
           <div class="flex gap-2">
             {['Google Ads', 'GA4', 'CRO'].map((tag: string) => (
@@ -119,8 +127,11 @@ const stats = [
 
     <!-- CTA -->
     <div class="mt-14 text-center reveal">
-      <a href="#contact" class="btn-primary ripple" data-track="results_cta_click">
-        <span>Quero esses resultados</span>
+      <a href="#contact"
+        class="ripple px-10 py-4 font-display font-bold rounded-lg transition-all duration-300 hover:-translate-y-1"
+        style="background: #D4AF37; color: #0B0C10; box-shadow: 0 0 30px rgba(212,175,55,0.3);"
+        data-track="results_cta_click">
+        Quero resultados assim →
       </a>
     </div>
   </div>
